@@ -13,6 +13,11 @@ Sugeneruota (`tools/generate.py`). Kiekvienas sąrašas čia yra tiksliai tas, k
 * `body:81` nurodo `body:8` straipsnio `4` dalį `4` punktą, kurios nėra
 * `body:81` nurodo `body:8` straipsnio `4` dalį `5` punktą, kurios nėra
 
+### LIETUVOS RESPUBLIKOS ATSINAUJINANČIŲ IŠTEKLIŲ ENERGETIKOS ĮSTATYMAS
+[istatymai/energetika-aplinka/atsinaujinanciu-istekliu-energetikos-istatymas-xi-1375.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/energetika-aplinka/atsinaujinanciu-istekliu-energetikos-istatymas-xi-1375.md)
+
+* `body:67` nurodo šio akto straipsnį `body:41`, kurio akte nėra
+
 ### LIETUVOS RESPUBLIKOS ELEKTROS ENERGETIKOS ĮSTATYMAS
 [istatymai/energetika-aplinka/elektros-energetikos-istatymas-viii-1881.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/energetika-aplinka/elektros-energetikos-istatymas-viii-1881.md)
 
@@ -47,10 +52,27 @@ Sugeneruota (`tools/generate.py`). Kiekvienas sąrašas čia yra tiksliai tas, k
 * `body:4` nurodo `body:4` straipsnio `2` dalį `2` punktą, kurios nėra
 * `body:4` nurodo `body:4` straipsnio `3` dalį `2` punktą, kurios nėra
 
+### LIETUVOS RESPUBLIKOS BANKŲ ĮSTATYMAS
+[istatymai/mokesciai-finansai/banku-istatymas-ix-2085.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/mokesciai-finansai/banku-istatymas-ix-2085.md)
+
+* `body:70` nurodo šio akto straipsnį `body:88`, kurio akte nėra
+* `body:24` nurodo `body:72` straipsnio `11` dalį, kurios nėra
+* `body:70` nurodo `body:88` straipsnio `1` dalį, kurios nėra
+* `body:752` nurodo `body:67` straipsnio `3` dalį `5` punktą, kurios nėra
+
 ### LIETUVOS RESPUBLIKOS FINANSINIO TVARUMO ĮSTATYMAS
 [istatymai/mokesciai-finansai/finansinio-tvarumo-istatymas-xi-393.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/mokesciai-finansai/finansinio-tvarumo-istatymas-xi-393.md)
 
 * `body:99` nurodo `body:1` straipsnio `2` dalį `41` punktą, kurios nėra
+
+### LIETUVOS RESPUBLIKOS PRIDĖTINĖS VERTĖS MOKESČIO ĮSTATYMAS
+[istatymai/mokesciai-finansai/pridetines-vertes-mokescio-istatymas-ix-751.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/mokesciai-finansai/pridetines-vertes-mokescio-istatymas-ix-751.md)
+
+* `body:126` nurodo `body:19` straipsnio `3` dalį `4` punktą, kurios nėra
+* `body:126` nurodo `body:19` straipsnio `3` dalį `6` punktą, kurios nėra
+* `body:126` nurodo `body:19` straipsnio `3` dalį `7` punktą, kurios nėra
+* `body:126` nurodo `body:19` straipsnio `3` dalį `5` punktą, kurios nėra
+* `body:126` nurodo `body:90` straipsnio `6` dalį, kurios nėra
 
 ### LIETUVOS RESPUBLIKOS SOCIALINĖS PARAMOS MOKINIAMS ĮSTATYMAS
 [istatymai/socialine-apsauga/socialines-paramos-mokiniams-istatymas-x-686.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/socialine-apsauga/socialines-paramos-mokiniams-istatymas-x-686.md)
@@ -92,6 +114,12 @@ Sugeneruota (`tools/generate.py`). Kiekvienas sąrašas čia yra tiksliai tas, k
 
 * `body:34` nurodo `body:33` straipsnio `2` dalį `1` punktą, kurios nėra
 * `body:34` nurodo `body:33` straipsnio `2` dalį `2` punktą, kurios nėra
+
+### LIETUVOS RESPUBLIKOS AKCINIŲ BENDROVIŲ ĮSTATYMAS
+[istatymai/verslas/akciniu-bendroviu-istatymas-viii-1835.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/verslas/akciniu-bendroviu-istatymas-viii-1835.md)
+
+* `body:78` nurodo `body:411` straipsnio `2` dalį `2` punktą, kurios nėra
+* `body:78` nurodo `body:411` straipsnio `2` dalį `6` punktą, kurios nėra
 
 ### LIETUVOS RESPUBLIKOS PAŠARŲ ĮSTATYMAS
 [istatymai/zemes-ukis-miskai/pasaru-istatymas-viii-1610.md](https://github.com/seimas-git/teisekura/blob/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26/istatymai/zemes-ukis-miskai/pasaru-istatymas-viii-1610.md)

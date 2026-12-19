@@ -7,6 +7,21 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i540_ext : extFaults registry Gen.i540 = [] := by decide
+theorem i541_ext : extFaults registry Gen.i541 = [] := by decide
+theorem i546_ext : extFaults registry Gen.i546 = [] := by decide
+theorem i547_ext : extFaults registry Gen.i547 = [] := by decide
+theorem i549_ext : extFaults registry Gen.i549 = [] := by decide
+theorem i555_ext : extFaults registry Gen.i555 = [] := by decide
+theorem i556_ext : extFaults registry Gen.i556 = [] := by decide
+theorem i557_ext : extFaults registry Gen.i557 = [] := by decide
+theorem i558_ext : extFaults registry Gen.i558 = [] := by decide
+theorem i559_ext : extFaults registry Gen.i559 = [] := by decide
+theorem i562_ext : extFaults registry Gen.i562 = [] := by decide
+theorem i563_ext : extFaults registry Gen.i563 = [] := by decide
+theorem i564_ext : extFaults registry Gen.i564 = [] := by decide
+theorem i566_ext : extFaults registry Gen.i566 = [] := by decide
+theorem i567_ext : extFaults registry Gen.i567 = [] := by decide
 theorem i568_ext : extFaults registry Gen.i568 = [] := by decide
 theorem i570_ext : extFaults registry Gen.i570 = [] := by decide
 theorem i572_ext : extFaults registry Gen.i572 = [] := by decide
@@ -32,20 +47,5 @@ theorem i596_ext : extFaults registry Gen.i596 = [] := by decide
 theorem i601_ext : extFaults registry Gen.i601 = [] := by decide
 theorem i602_ext : extFaults registry Gen.i602 = [] := by decide
 theorem i603_ext : extFaults registry Gen.i603 = [] := by decide
-theorem i604_ext : extFaults registry Gen.i604 = [] := by decide
-theorem i605_ext : extFaults registry Gen.i605 = [] := by decide
-theorem i606_ext : extFaults registry Gen.i606 = [] := by decide
-theorem i607_ext : extFaults registry Gen.i607 = [] := by decide
-theorem i608_ext : extFaults registry Gen.i608 = [] := by decide
-theorem i609_ext : extFaults registry Gen.i609 = [] := by decide
-theorem i610_ext : extFaults registry Gen.i610 = [] := by decide
-theorem i611_ext : extFaults registry Gen.i611 = [] := by decide
-theorem i612_ext : extFaults registry Gen.i612 = [] := by decide
-theorem i613_ext : extFaults registry Gen.i613 = [] := by decide
-theorem i614_ext : extFaults registry Gen.i614 = [] := by decide
-theorem i615_ext : extFaults registry Gen.i615 = [] := by decide
-theorem i616_ext : extFaults registry Gen.i616 = [] := by decide
-theorem i617_ext : extFaults registry Gen.i617 = [] := by decide
-theorem i618_ext : extFaults registry Gen.i618 = [] := by decide
 
 end LtLaw

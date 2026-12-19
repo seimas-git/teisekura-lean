@@ -7,11 +7,28 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i795_ext : extFaults registry Gen.i795 = [] := by decide
+theorem i797_ext : extFaults registry Gen.i797 = [⟨"body:7", 847, "1111010ISTA0XI-1807", "body", "24", "5", "", "", 23⟩] := by decide
+theorem i804_ext : extFaults registry Gen.i804 = [] := by decide
+theorem i805_ext : extFaults registry Gen.i805 = [] := by decide
+theorem i807_ext : extFaults registry Gen.i807 = [] := by decide
+theorem i809_ext : extFaults registry Gen.i809 = [] := by decide
+theorem i810_ext : extFaults registry Gen.i810 = [] := by decide
+theorem i811_ext : extFaults registry Gen.i811 = [] := by decide
+theorem i812_ext : extFaults registry Gen.i812 = [] := by decide
+theorem i814_ext : extFaults registry Gen.i814 = [] := by decide
+theorem i816_ext : extFaults registry Gen.i816 = [] := by decide
+theorem i817_ext : extFaults registry Gen.i817 = [] := by decide
+theorem i818_ext : extFaults registry Gen.i818 = [] := by decide
+theorem i820_ext : extFaults registry Gen.i820 = [] := by decide
+theorem i821_ext : extFaults registry Gen.i821 = [] := by decide
+theorem i826_ext : extFaults registry Gen.i826 = [] := by decide
 theorem i827_ext : extFaults registry Gen.i827 = [⟨"body:11", 860, "0941010ISTA000I-533", "body", "104", "", "", "", 75⟩] := by decide
 theorem i835_ext : extFaults registry Gen.i835 = [] := by decide
 theorem i843_ext : extFaults registry Gen.i843 = [] := by decide
 theorem i845_ext : extFaults registry Gen.i845 = [] := by decide
 theorem i848_ext : extFaults registry Gen.i848 = [] := by decide
+theorem i849_ext : extFaults registry Gen.i849 = [⟨"body:10", 850, "0981010ISTAVIII-729", "body", "231", "5", "", "", 27⟩, ⟨"body:10", 850, "0981010ISTAVIII-729", "body", "231", "7", "", "", 27⟩] := by decide
 theorem i851_ext : extFaults registry Gen.i851 = [] := by decide
 theorem i852_ext : extFaults registry Gen.i852 = [] := by decide
 theorem i855_ext : extFaults registry Gen.i855 = [] := by decide
@@ -21,6 +38,7 @@ theorem i860_ext : extFaults registry Gen.i860 = [] := by decide
 theorem i861_ext : extFaults registry Gen.i861 = [] := by decide
 theorem i863_ext : extFaults registry Gen.i863 = [] := by decide
 theorem i864_ext : extFaults registry Gen.i864 = [] := by decide
+theorem i865_ext : extFaults registry Gen.i865 = [] := by decide
 theorem i868_ext : extFaults registry Gen.i868 = [] := by decide
 theorem i871_ext : extFaults registry Gen.i871 = [] := by decide
 theorem i873_ext : extFaults registry Gen.i873 = [] := by decide
@@ -29,23 +47,5 @@ theorem i876_ext : extFaults registry Gen.i876 = [] := by decide
 theorem i883_ext : extFaults registry Gen.i883 = [] := by decide
 theorem i887_ext : extFaults registry Gen.i887 = [] := by decide
 theorem i888_ext : extFaults registry Gen.i888 = [] := by decide
-theorem i893_ext : extFaults registry Gen.i893 = [] := by decide
-theorem i895_ext : extFaults registry Gen.i895 = [] := by decide
-theorem i896_ext : extFaults registry Gen.i896 = [] := by decide
-theorem i900_ext : extFaults registry Gen.i900 = [] := by decide
-theorem i901_ext : extFaults registry Gen.i901 = [] := by decide
-theorem i904_ext : extFaults registry Gen.i904 = [] := by decide
-theorem i906_ext : extFaults registry Gen.i906 = [] := by decide
-theorem i910_ext : extFaults registry Gen.i910 = [] := by decide
-theorem i914_ext : extFaults registry Gen.i914 = [] := by decide
-theorem i917_ext : extFaults registry Gen.i917 = [] := by decide
-theorem i918_ext : extFaults registry Gen.i918 = [] := by decide
-theorem i919_ext : extFaults registry Gen.i919 = [] := by decide
-theorem i920_ext : extFaults registry Gen.i920 = [] := by decide
-theorem i921_ext : extFaults registry Gen.i921 = [] := by decide
-theorem i934_ext : extFaults registry Gen.i934 = [] := by decide
-theorem i938_ext : extFaults registry Gen.i938 = [] := by decide
-theorem i939_ext : extFaults registry Gen.i939 = [] := by decide
-theorem i940_ext : extFaults registry Gen.i940 = [] := by decide
 
 end LtLaw

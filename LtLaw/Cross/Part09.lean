@@ -7,6 +7,22 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i655_ext : extFaults registry Gen.i655 = [] := by decide
+theorem i657_ext : extFaults registry Gen.i657 = [] := by decide
+theorem i660_ext : extFaults registry Gen.i660 = [] := by decide
+theorem i661_ext : extFaults registry Gen.i661 = [] := by decide
+theorem i663_ext : extFaults registry Gen.i663 = [] := by decide
+theorem i666_ext : extFaults registry Gen.i666 = [] := by decide
+theorem i670_ext : extFaults registry Gen.i670 = [] := by decide
+theorem i675_ext : extFaults registry Gen.i675 = [] := by decide
+theorem i678_ext : extFaults registry Gen.i678 = [] := by decide
+theorem i685_ext : extFaults registry Gen.i685 = [⟨"body:22", 12, "1001010ISTAIII-1968", "doc2", "75", "5", "10", "", 94⟩] := by decide
+theorem i692_ext : extFaults registry Gen.i692 = [⟨"body:4", 422, "0941010ISTA000I-730", "body", "11", "4", "1", "", 10⟩, ⟨"body:4", 422, "0941010ISTA000I-730", "body", "11", "4", "8", "", 10⟩, ⟨"body:4", 422, "0941010ISTA000I-730", "body", "11", "5", "", "", 10⟩] := by decide
+theorem i699_ext : extFaults registry Gen.i699 = [] := by decide
+theorem i718_ext : extFaults registry Gen.i718 = [] := by decide
+theorem i720_ext : extFaults registry Gen.i720 = [] := by decide
+theorem i721_ext : extFaults registry Gen.i721 = [] := by decide
+theorem i726_ext : extFaults registry Gen.i726 = [] := by decide
 theorem i727_ext : extFaults registry Gen.i727 = [] := by decide
 theorem i728_ext : extFaults registry Gen.i728 = [] := by decide
 theorem i731_ext : extFaults registry Gen.i731 = [] := by decide
@@ -31,21 +47,5 @@ theorem i768_ext : extFaults registry Gen.i768 = [] := by decide
 theorem i771_ext : extFaults registry Gen.i771 = [] := by decide
 theorem i785_ext : extFaults registry Gen.i785 = [] := by decide
 theorem i792_ext : extFaults registry Gen.i792 = [] := by decide
-theorem i795_ext : extFaults registry Gen.i795 = [] := by decide
-theorem i797_ext : extFaults registry Gen.i797 = [⟨"body:7", 847, "1111010ISTA0XI-1807", "body", "24", "5", "", "", 23⟩] := by decide
-theorem i804_ext : extFaults registry Gen.i804 = [] := by decide
-theorem i805_ext : extFaults registry Gen.i805 = [] := by decide
-theorem i807_ext : extFaults registry Gen.i807 = [] := by decide
-theorem i809_ext : extFaults registry Gen.i809 = [] := by decide
-theorem i810_ext : extFaults registry Gen.i810 = [] := by decide
-theorem i811_ext : extFaults registry Gen.i811 = [] := by decide
-theorem i812_ext : extFaults registry Gen.i812 = [] := by decide
-theorem i814_ext : extFaults registry Gen.i814 = [] := by decide
-theorem i816_ext : extFaults registry Gen.i816 = [] := by decide
-theorem i817_ext : extFaults registry Gen.i817 = [] := by decide
-theorem i818_ext : extFaults registry Gen.i818 = [] := by decide
-theorem i820_ext : extFaults registry Gen.i820 = [] := by decide
-theorem i821_ext : extFaults registry Gen.i821 = [] := by decide
-theorem i826_ext : extFaults registry Gen.i826 = [] := by decide
 
 end LtLaw

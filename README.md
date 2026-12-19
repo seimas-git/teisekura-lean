@@ -15,9 +15,9 @@ Skaičius sugeneruoja `tools/generate.py` ir įrašo į [`results/counts.json`](
 | Aktai | 958: 11 [konstitucijos ir konstitucinių įstatymų][konst-dir], 15 [kodeksų][kodeksai], 932 [įstatymai][istatymai] |
 | Straipsniai | 25 234. 523 netekę galios. 165 straipsnių antraštėse trūko numerio, jis atstatytas (žr. [Apribojimai](#apribojimai)) |
 | Dalys / punktai | 100 699 / 66 605 |
-| Vidinės nuorodos į straipsnius („šio įstatymo N straipsnis“) | 7733. Visos veda į esamą straipsnį |
-| Nuorodos į dalis, punktus ir papunkčius („šio straipsnio 3 dalies 2 punkto a papunktis“ ir pan.) | 21 939. 28 veda į neegzistuojančią dalį ar punktą ([peržiūra](results/REVIEW.md)) |
-| Nuorodos į kitus aktus pagal pavadinimą („Civilinio kodekso 6.923 straipsnio 2 dalis“) | 2639 susietos su vienu aktu. 38 veda į neegzistuojantį straipsnį, dalį ar punktą ([`results/cross-faults.md`](results/cross-faults.md)). Iš viso rasta 3548 citatos, likusių netikrinome (žr. [Apribojimai](#apribojimai)) |
+| Vidinės nuorodos į straipsnius („šio įstatymo N straipsnis“) | 9986. 2 veda į neegzistuojantį straipsnį ([peržiūra](results/REVIEW.md)) |
+| Nuorodos į dalis, punktus ir papunkčius („šio straipsnio 3 dalies 2 punkto a papunktis“ ir pan.) | 27 338. 38 veda į neegzistuojančią dalį ar punktą ([peržiūra](results/REVIEW.md)) |
+| Nuorodos į kitus aktus pagal pavadinimą („Civilinio kodekso 6.923 straipsnio 2 dalis“) | 2772 susietos su vienu aktu. 46 veda į neegzistuojantį straipsnį, dalį ar punktą ([`results/cross-faults.md`](results/cross-faults.md)). Iš viso rasta 3861 citata, likusių netikrinome (žr. [Apribojimai](#apribojimai)) |
 | Nuorodos į pakeitimų aprašus („[Nr. …](…/pakeitimai/<metai>/<failas>.md)“, pvz. [`pakeitimai/2022/XIV-1001.md`][amend-example]) | 32 148 |
 | Pakeitimų aprašai [`pakeitimai/<metai>/`][pakeitimai] | 13 454 |
 
@@ -51,19 +51,22 @@ Reikia [elan](https://github.com/leanprover/elan) (Lean `v4.23.0`, žr. `lean-to
 
 ## Apribojimai
 
-* **Kompiliavimas.** Visas projektas kompiliuojasi su Lean `v4.23.0` (`lake build`, 34 darbai, apie 18 min procesoriaus laiko, nėra `sorry`). Straipsnių skaičiaus teoremos naudoja `decide +kernel`, nes didžiausias aktas, [Civilinis kodeksas][civ] (2064 straipsniai), viršija `decide` rekursijos gylį.
-* **Kokias nuorodas atpažįsta.** Tik aiškias: „šio įstatymo / šio kodekso / šios Konstitucijos N straipsnis“ (Konstitucijoje ir be „šios“), „šio straipsnio N dalis“ ir „šios dalies N punktas“. Po straipsnio gali eiti „N dalis“, „M punktas“ ir „a papunktis“. Žodžiais parašytos dalys („pirmoji“, „antroji“) netikrinamos. Jei sakinyje „šios dalies“ eina po kitos dalies nuorodos, ji praleidžiama, nes neaišku, kurią dalį turima omenyje.
+* **Kompiliavimas.** Visas projektas kompiliuojasi su Lean `v4.23.0` (`lake build`, 35 darbai, apie 18 min procesoriaus laiko, nėra `sorry`). Straipsnių skaičiaus teoremos naudoja `decide +kernel`, nes didžiausias aktas, [Civilinis kodeksas][civ] (2064 straipsniai), viršija `decide` rekursijos gylį.
+* **Kokias nuorodas atpažįsta.** Didžiosios ir mažosios raidės nesvarbios („šio Įstatymo“, „Šio straipsnio“). Pirmoje versijoje jos svarbios buvo, todėl tikrinta tik 7733 vidinės nuorodos vietoj 9986. Atpažįstamos tik aiškios: „šio įstatymo / šio kodekso / šios Konstitucijos N straipsnis“ (Konstitucijoje ir be „šios“), „šio straipsnio N dalis“ ir „šios dalies N punktas“. Po straipsnio gali eiti „N dalis“, „M punktas“ ir „a papunktis“. Žodžiais parašytos dalys („pirmoji“, „antroji“) netikrinamos. Jei sakinyje „šios dalies“ eina po kitos dalies nuorodos, ji praleidžiama, nes neaišku, kurią dalį turima omenyje.
+* **Tekstas prieš pirmą straipsnį** (registro pastabos „TAR pastaba“, antraštės) netikrinamas: jame „šio įstatymo N straipsnis“ dažniausiai reiškia keičiantį aktą.
 * **„Šio kodekso“ paprastame įstatyme** reiškia kitą kodeksą, todėl netikrinama.
 * **Nuorodos į kitus aktus.** Aktas atpažįstamas pagal pavadinimo pagrindinį žodį („pelno mokesčio įstatymo“, „Civilinio kodekso“) arba pagal numerį, pvz. `Nr. IX-751`. Tikrinama tik tada, kai pavadinimas tinka vienam saugyklos aktui. Praleista:
-  * 385: akto nerasta (jo nėra saugykloje arba pavadinimas parašytas kitaip);
-  * 91: pavadinimas tinka keliems aktams;
+  * 542: akto nerasta (jo nėra saugykloje arba pavadinimas parašytas kitaip);
+  * 97: pavadinimas tinka keliems aktams;
   * 24: pavadinimo pradžia neaiški (nėra „Lietuvos Respublikos…“ ir nepradedama didžiąja raide);
-  * 12: nurodytas `Nr.`, kurio nėra.
+  * 15: nurodytas `Nr.`, kurio nėra.
+
+  Senesnis įstatymas dažnai cituoja aktą jo senuoju pavadinimu (pvz. „valstybinės kontrolės“, dabar „valstybinės priežiūros“), todėl pavadinimas ieškomas ir pagal failo vardą, be diakritikų. Kai cituojamas sąrašas („145 straipsnio 2 dalyje, 146 straipsnio 3 dalyje“), akto pavadinimą turi tik pirmoji citata, todėl likusios netikrinamos.
 
   Frazės „… straipsnio pakeitimo įstatymas“ ir „… straipsnis (Žin., …)“ yra aktų pavadinimai, ne nuorodos, todėl irgi praleidžiamos.
-* **Skirtingos redakcijos.** Saugykloje yra tik galiojanti redakcija, o senesni įstatymai cituoja tuometinį tekstą. Jei citata nepavyksta, o cituojantis įstatymas priimtas anksčiau nei cituojamas aktas (kodeksui: anksčiau nei jis įsigaliojo), laikome, kad cituojamas ankstesnis to paties pavadinimo aktas, ir nuorodą praleidžiame. Taip praleisti 121 atvejai. Pavyzdžiui, amnestijos įstatymai cituoja iki 2003 m. galiojusį baudžiamąjį kodeksą. Datą imame iš akto antraštės. 60 įstatymų jos neturi, todėl jiems šis filtras neveikia. Dalis likusių 38 trūkumų gali būti to paties kilmės, žr. [`results/REVIEW.md`](results/REVIEW.md).
+* **Skirtingos redakcijos.** Saugykloje yra tik galiojanti redakcija, o senesni įstatymai cituoja tuometinį tekstą. Jei citata nepavyksta, o cituojantis įstatymas priimtas anksčiau nei cituojamas aktas (kodeksui: anksčiau nei jis įsigaliojo), laikome, kad cituojamas ankstesnis to paties pavadinimo aktas, ir nuorodą praleidžiame. Taip praleisti 119 atvejų. Jei cituojantis įstatymas buvo keistas jau po cituojamo akto priėmimo, citata galėjo atsirasti vėliau, todėl tokie atvejai nepraleidžiami. Pavyzdžiui, amnestijos įstatymai cituoja iki 2003 m. galiojusį baudžiamąjį kodeksą. Datą imame iš akto antraštės. 60 įstatymų jos neturi, todėl jiems šis filtras neveikia. Dalis likusių 46 trūkumų gali būti to paties kilmės, žr. [`results/REVIEW.md`](results/REVIEW.md).
 * **Dalys ir punktai.** Nenumeruotos pastraipos skaičiuojamos kaip dalys pagal eilę. Taip daroma straipsniuose be numeruotų dalių ir tuose, kur visos numeruotos dalys panaikintos. Lentelės ir priedų sąrašai gali būti suskaičiuoti netiksliai. `tools/audit.py` rado 0,5 % straipsnių su netvarkinga numeracija; jie peržiūrėti, žr. [`results/REVIEW.md`](results/REVIEW.md).
-* **Pasikartojantys numeriai.** Kai straipsnio numeris kartojasi (panaikintas straipsnis ir galiojantis tekstas arba `18¹` ir `181`), nuoroda į dalį ar punktą laikoma teisinga, jei tinka bent vienas variantas. Taip išspręsta 182 nuorodos (`part_point_refs_ambiguous_label`). Todėl kai kurios tikros klaidingos nuorodos į pasikartojančius numerius gali likti nepastebėtos.
+* **Pasikartojantys numeriai.** Kai straipsnio numeris kartojasi (panaikintas straipsnis ir galiojantis tekstas arba `18¹` ir `181`), nuoroda į dalį ar punktą laikoma teisinga, jei tinka bent vienas variantas. Taip išspręsta 300 nuorodų (`part_point_refs_ambiguous_label`). Todėl kai kurios tikros klaidingos nuorodos į pasikartojančius numerius gali likti nepastebėtos.
 * **Viršutiniai indeksai.** Šaltinyje jie užrašyti trimis būdais: `18(1)`, `18¹`, `181`. Visi suvedami į `181`, todėl `21¹` ir tikras `211` nesiskiria. Tokie atvejai surašyti [`results/duplicates.md`](results/duplicates.md).
 * **Trūkstami numeriai.** 62 neoficialių tekstų antraštėse numerio nėra (`straipsnis. Pavadinimas`). Numeris išvedamas kaip ankstesnis plius 1 ([`results/inferred.md`](results/inferred.md)). 3 atvejai prieštarauja kitam numeriui, greičiausiai dėl suplokštintų indeksų. Jie pažymėti sąraše.
 * **„Netekęs galios“** nustatomas pagal straipsnio pavadinimą.

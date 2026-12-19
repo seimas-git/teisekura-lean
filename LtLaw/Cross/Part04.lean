@@ -7,6 +7,13 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i258_ext : extFaults registry Gen.i258 = [] := by decide
+theorem i259_ext : extFaults registry Gen.i259 = [] := by decide
+theorem i260_ext : extFaults registry Gen.i260 = [] := by decide
+theorem i261_ext : extFaults registry Gen.i261 = [] := by decide
+theorem i268_ext : extFaults registry Gen.i268 = [⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "2", "", 56⟩, ⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "3", "", 56⟩, ⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "4", "", 56⟩] := by decide
+theorem i270_ext : extFaults registry Gen.i270 = [] := by decide
+theorem i274_ext : extFaults registry Gen.i274 = [] := by decide
 theorem i275_ext : extFaults registry Gen.i275 = [] := by decide
 theorem i277_ext : extFaults registry Gen.i277 = [] := by decide
 theorem i279_ext : extFaults registry Gen.i279 = [⟨"body:2", 256, "0951010ISTA00I-1113", "body", "15", "7", "", "", 14⟩, ⟨"body:2", 256, "0951010ISTA00I-1113", "body", "15", "8", "", "", 14⟩] := by decide
@@ -17,7 +24,8 @@ theorem i285_ext : extFaults registry Gen.i285 = [] := by decide
 theorem i287_ext : extFaults registry Gen.i287 = [] := by decide
 theorem i290_ext : extFaults registry Gen.i290 = [] := by decide
 theorem i291_ext : extFaults registry Gen.i291 = [] := by decide
-theorem i294_ext : extFaults registry Gen.i294 = [] := by decide
+theorem i294_ext : extFaults registry Gen.i294 = [⟨"body:8", 857, "0991010ISTAIII-1234", "body", "15", "5", "", "", 14⟩] := by decide
+theorem i297_ext : extFaults registry Gen.i297 = [] := by decide
 theorem i299_ext : extFaults registry Gen.i299 = [] := by decide
 theorem i300_ext : extFaults registry Gen.i300 = [] := by decide
 theorem i303_ext : extFaults registry Gen.i303 = [] := by decide
@@ -30,6 +38,7 @@ theorem i311_ext : extFaults registry Gen.i311 = [] := by decide
 theorem i312_ext : extFaults registry Gen.i312 = [] := by decide
 theorem i315_ext : extFaults registry Gen.i315 = [] := by decide
 theorem i318_ext : extFaults registry Gen.i318 = [] := by decide
+theorem i320_ext : extFaults registry Gen.i320 = [] := by decide
 theorem i321_ext : extFaults registry Gen.i321 = [] := by decide
 theorem i323_ext : extFaults registry Gen.i323 = [] := by decide
 theorem i324_ext : extFaults registry Gen.i324 = [] := by decide
@@ -38,14 +47,5 @@ theorem i328_ext : extFaults registry Gen.i328 = [] := by decide
 theorem i329_ext : extFaults registry Gen.i329 = [] := by decide
 theorem i335_ext : extFaults registry Gen.i335 = [] := by decide
 theorem i336_ext : extFaults registry Gen.i336 = [] := by decide
-theorem i337_ext : extFaults registry Gen.i337 = [] := by decide
-theorem i338_ext : extFaults registry Gen.i338 = [] := by decide
-theorem i339_ext : extFaults registry Gen.i339 = [] := by decide
-theorem i340_ext : extFaults registry Gen.i340 = [] := by decide
-theorem i341_ext : extFaults registry Gen.i341 = [] := by decide
-theorem i342_ext : extFaults registry Gen.i342 = [] := by decide
-theorem i343_ext : extFaults registry Gen.i343 = [] := by decide
-theorem i344_ext : extFaults registry Gen.i344 = [] := by decide
-theorem i347_ext : extFaults registry Gen.i347 = [] := by decide
 
 end LtLaw

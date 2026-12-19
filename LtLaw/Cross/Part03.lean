@@ -7,6 +7,8 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i159_ext : extFaults registry Gen.i159 = [⟨"body:4", 12, "1001010ISTAIII-1968", "doc2", "246", "4", "", "", 286⟩, ⟨"body:4", 12, "1001010ISTAIII-1968", "doc2", "246", "5", "", "", 286⟩, ⟨"body:4", 12, "1001010ISTAIII-1968", "doc2", "246", "6", "", "", 286⟩] := by decide
+theorem i162_ext : extFaults registry Gen.i162 = [] := by decide
 theorem i163_ext : extFaults registry Gen.i163 = [] := by decide
 theorem i166_ext : extFaults registry Gen.i166 = [] := by decide
 theorem i167_ext : extFaults registry Gen.i167 = [] := by decide
@@ -18,18 +20,22 @@ theorem i174_ext : extFaults registry Gen.i174 = [] := by decide
 theorem i175_ext : extFaults registry Gen.i175 = [] := by decide
 theorem i177_ext : extFaults registry Gen.i177 = [] := by decide
 theorem i180_ext : extFaults registry Gen.i180 = [] := by decide
+theorem i194_ext : extFaults registry Gen.i194 = [] := by decide
 theorem i195_ext : extFaults registry Gen.i195 = [] := by decide
 theorem i196_ext : extFaults registry Gen.i196 = [] := by decide
 theorem i197_ext : extFaults registry Gen.i197 = [] := by decide
 theorem i199_ext : extFaults registry Gen.i199 = [] := by decide
 theorem i203_ext : extFaults registry Gen.i203 = [] := by decide
+theorem i204_ext : extFaults registry Gen.i204 = [] := by decide
 theorem i209_ext : extFaults registry Gen.i209 = [] := by decide
 theorem i213_ext : extFaults registry Gen.i213 = [] := by decide
 theorem i214_ext : extFaults registry Gen.i214 = [] := by decide
 theorem i219_ext : extFaults registry Gen.i219 = [] := by decide
 theorem i221_ext : extFaults registry Gen.i221 = [] := by decide
 theorem i222_ext : extFaults registry Gen.i222 = [] := by decide
+theorem i227_ext : extFaults registry Gen.i227 = [] := by decide
 theorem i229_ext : extFaults registry Gen.i229 = [] := by decide
+theorem i230_ext : extFaults registry Gen.i230 = [] := by decide
 theorem i231_ext : extFaults registry Gen.i231 = [] := by decide
 theorem i235_ext : extFaults registry Gen.i235 = [] := by decide
 theorem i236_ext : extFaults registry Gen.i236 = [] := by decide
@@ -41,11 +47,5 @@ theorem i248_ext : extFaults registry Gen.i248 = [] := by decide
 theorem i249_ext : extFaults registry Gen.i249 = [] := by decide
 theorem i252_ext : extFaults registry Gen.i252 = [⟨"body:7", 16, "1001010ISTAIII-1864", "body", "6.923", "2", "", "", 1967⟩] := by decide
 theorem i256_ext : extFaults registry Gen.i256 = [] := by decide
-theorem i258_ext : extFaults registry Gen.i258 = [] := by decide
-theorem i260_ext : extFaults registry Gen.i260 = [] := by decide
-theorem i261_ext : extFaults registry Gen.i261 = [] := by decide
-theorem i268_ext : extFaults registry Gen.i268 = [⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "2", "", 56⟩, ⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "3", "", 56⟩, ⟨"body:311", 293, "0941010ISTA000I-678", "body", "437", "1", "4", "", 56⟩] := by decide
-theorem i270_ext : extFaults registry Gen.i270 = [] := by decide
-theorem i274_ext : extFaults registry Gen.i274 = [] := by decide
 
 end LtLaw

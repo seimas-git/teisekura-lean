@@ -7,9 +7,27 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i893_ext : extFaults registry Gen.i893 = [] := by decide
+theorem i895_ext : extFaults registry Gen.i895 = [] := by decide
+theorem i896_ext : extFaults registry Gen.i896 = [] := by decide
+theorem i900_ext : extFaults registry Gen.i900 = [] := by decide
+theorem i901_ext : extFaults registry Gen.i901 = [] := by decide
+theorem i904_ext : extFaults registry Gen.i904 = [] := by decide
+theorem i906_ext : extFaults registry Gen.i906 = [⟨"body:4", 955, "1031010ISTA0IX-1314", "body", "2", "1", "1", "", 1⟩] := by decide
+theorem i910_ext : extFaults registry Gen.i910 = [] := by decide
+theorem i914_ext : extFaults registry Gen.i914 = [] := by decide
+theorem i917_ext : extFaults registry Gen.i917 = [] := by decide
+theorem i918_ext : extFaults registry Gen.i918 = [] := by decide
+theorem i919_ext : extFaults registry Gen.i919 = [] := by decide
+theorem i920_ext : extFaults registry Gen.i920 = [] := by decide
+theorem i921_ext : extFaults registry Gen.i921 = [] := by decide
+theorem i934_ext : extFaults registry Gen.i934 = [] := by decide
+theorem i938_ext : extFaults registry Gen.i938 = [] := by decide
+theorem i939_ext : extFaults registry Gen.i939 = [] := by decide
+theorem i940_ext : extFaults registry Gen.i940 = [] := by decide
 theorem i947_ext : extFaults registry Gen.i947 = [] := by decide
 theorem i949_ext : extFaults registry Gen.i949 = [] := by decide
-theorem i950_ext : extFaults registry Gen.i950 = [] := by decide
+theorem i950_ext : extFaults registry Gen.i950 = [⟨"body:9", 905, "0971010ISTAVIII-359", "body", "12", "1", "8", "", 11⟩] := by decide
 theorem i952_ext : extFaults registry Gen.i952 = [] := by decide
 theorem i953_ext : extFaults registry Gen.i953 = [] := by decide
 theorem i956_ext : extFaults registry Gen.i956 = [⟨"body:4", 69, "0931010ISTA000I-301", "body", "31", "7", "", "", 30⟩] := by decide

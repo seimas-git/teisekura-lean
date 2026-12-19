@@ -2,9 +2,9 @@
 
 Peržiūra atlikta pagal [`seimas-git/teisekura`][teisekura] `main` @ [`83a87468`][commit]. Turinys toks pats kaip ankstesniame vietiniame egzemplioriuje @ `a7665540f`; įrašų maišos skiriasi, nes `teisekura` naudoja SHA-256.
 
-Generatorius rado 21 939 nuorodas į dalis ir punktus. Teorema `iN_sub` nurodo 28 atvejus, kai nurodytos dalies ar punkto cituojamame straipsnyje nėra. Dalių trūkumai patikrinti ieškant eilučių `N.` šaltinio tekste. Punktų trūkumai daugiausia patikrinti pagal išanalizuotą struktūrą.
+Generatorius rado 27 338 nuorodas į dalis ir punktus. Teorema `iN_sub` nurodo 38 atvejus, kai nurodytos dalies ar punkto cituojamame straipsnyje nėra. Dalių trūkumai patikrinti ieškant eilučių `N.` šaltinio tekste. Punktų trūkumai daugiausia patikrinti pagal išanalizuotą struktūrą.
 
-**Išvada: 20 atvejų yra tikros „kabančios“ nuorodos pačiame suvestiniame tekste, 8 nėra (modelio ar šaltinio formato riba).**
+**Išvada: 25 atvejai yra tikros „kabančios“ nuorodos pačiame suvestiniame tekste, 13 nėra (modelio ar šaltinio formato riba arba pereinamosios nuostatos).** Pirmieji 28 atvejai peržiūrėti pirmiausia, dar 10 atsirado pataisius didžiųjų raidžių klaidą (žr. žemiau).
 
 „Tikra“ čia reiškia: citata tekste yra, bet cituojamoje vietoje tokios dalies ar punkto suvestinėje nėra. Dažniausiai nuoroda liko nepakeista po vėlesnių pakeitimų. Tai ne teisinis vertinimas.
 
@@ -42,6 +42,21 @@ Sutrumpinimai: str. – straipsnis, d. – dalis, p. – punktas.
 | Valstybinio socialinio draudimo fondo biudžeto rodiklių įstatymai (6 atvejai) | 3 str. sudarytas iš lentelių, o dalių numeracija lentelėse atpažįstama netinkamai |
 | Akcinės bendrovės Lietuvos akcinio inovacinio banko … įstatymai (2 atvejai: [VIII-191][akc191], [VIII-581][akc581]) | Tai neoficiali seno teksto versija su įterptomis ankstesnėmis redakcijomis („3 dalies redakcija iki 2006 m.:“) |
 
+## Nauji atvejai po didžiųjų raidžių pataisymo
+
+Generatorius nematė nuorodų „šio **Į**statymo N straipsnis“ ir sakinio pradžioje „**Š**io straipsnio …“ (didžiosios raidės). Po pataisymo nuorodų daugiau (vidinių 9986, į dalis ir punktus 27 338), o trūkumų atsirado:
+
+| Aktas | Citata → tikslas | Pastaba |
+|---|---|---|
+| Bankų įstatymas | 24 str. → 72 str. 11 d. | 72 str. tokios dalies neturi |
+| Bankų įstatymas | 70 str. → 88 str. 1 d. | Straipsnio 88 nėra (po 87 eina 95) |
+| Bankų įstatymas | 75² str. → 67 str. 3 d. 5 p. | 3 d. turi 3 punktus |
+| Akcinių bendrovių įstatymas | 78 str. → 41¹ str. 2 d. 2, 6 p. | 41¹ str. 2 d. punktų neturi |
+| Atsinaujinančių išteklių energetikos įstatymas | 67 str. → 41 str. | Straipsnio 41 tekste nėra (40–43 nėra). Reikia patikrinti šaltinyje |
+| Pridėtinės vertės mokesčio įstatymas (5 atvejai) | 126 str. → 19 str. 3 d. 4–7 p. ir 90 str. 6 d. | **Ne klaida.** 126 str. yra pirminės redakcijos įsigaliojimo nuostata, kuri cituoja tuometinę 19 str. 3 d. su 7 punktais. |
+
+Dar 2 radiniai tekste prieš pirmą straipsnį (registro pastabos) buvo klaidingi: jame „šio įstatymo N straipsnis“ reiškia keičiantį aktą. Tokio teksto dabar netikriname.
+
 ## Kaip tikrintas analizatorius (`tools/audit.py`)
 
 Dalys turi eiti 1, 2, 3 …, o kiekvienos dalies punktai taip pat 1, 2, 3 …. Kiekvienas pažeidimas rodo analizatoriaus klaidą arba šaltinio ypatumą. Pirmą kartą paleidus, 3,3 % straipsnių numeracija buvo netvarkinga. Ištaisius klaidas liko 0,5 % (121 straipsnis). Juos peržiūrėjome: tai šaltinio ypatumai, pavyzdžiui, dalis „14.“ vietoje „4.“.
@@ -57,7 +72,7 @@ Rastos ir ištaisytos klaidos:
 
 ## Nuorodos į kitus aktus
 
-38 nuorodos į kitus aktus ([`results/cross-faults.md`](cross-faults.md)) nurodo straipsnį, dalį ar punktą, kurio cituojamame akte nėra. Patikrinta pagal citatą ir cituojamo akto struktūrą. Ne visi atvejai perskaityti šaltinyje.
+46 nuorodos į kitus aktus ([`results/cross-faults.md`](cross-faults.md)) nurodo straipsnį, dalį ar punktą, kurio cituojamame akte nėra. Patikrinta pagal citatą ir cituojamo akto struktūrą. Ne visi atvejai perskaityti šaltinyje.
 
 * **Tikri pasenę ar klaidingi nurodymai.**
   * [Valstybinių pensijų įstatymo][pensij] 1 str. 1 d. turi 4 punktus, o cituojami „1–5“.
@@ -68,9 +83,15 @@ Rastos ir ištaisytos klaidos:
   * [Kultūros centrų įstatymo][kultura] 9 str. 3 d. „1–3 punktuose“: pačiame tekste sakoma „iki 2023-04-01 galiojusio“ įstatymo.
   * [Probacijos įstatymo][probacija] 22 str. → Baudžiamojo kodekso 75 str. 5 d. 10 p.
   * Amnestijos įstatymai → Baudžiamasis kodeksas, 246 str. 4–6 d. ir 146 str. 3 d.
+* **Nauji po pataisymų:**
+  * Aplinkos apsaugos įstatymo 8 str. cituoja „aplinkos apsaugos valstybinės kontrolės įstatymo 12¹ straipsnį“. Įstatymas dabar vadinasi „valstybinės priežiūros“, 12¹ straipsnio jame nėra.
+  * Architektų rūmų įstatymo 11 str. → Reglamentuojamų profesinių kvalifikacijų pripažinimo įstatymo 6 str. 27 d.; 6 str. turi 9 dalis.
+  * Valstybės ir savivaldybės įmonių įstatymo 10 str. → Valstybės ir savivaldybių turto valdymo, naudojimo ir disponavimo juo įstatymo 23¹ str.; tokio straipsnio nėra. Šis įstatymas buvo priimtas anksčiau už cituojamą, bet vėliau keistas, todėl citata galėjo atsirasti vėliau.
+  * Žemės įstatymo 9 str. ir Piliečių nuosavybės teisių į išlikusį nekilnojamąjį turtą atkūrimo įstatymo 4 str. cituoja viena kitą ir Žemės ūkio paskirties žemės įsigijimo įstatymą.
+  * Lietuvos banko įstatymo 8 str. → Viešojo administravimo įstatymo 15 str. 5 d., ir Narkotinių ir psichotropinių medžiagų prekursorių įstatymo 14 str. → 36⁴ str.
 * **Galimi analizatoriaus artefaktai.** Citatose straipsnio numeris su viršutiniu indeksu (`241`, `211`, `363`) gali būti `24¹`, `21¹`, `36³`. Šaltinyje tokios žymos nesiskiria nuo tikrų `241` ir pan. (žr. [`duplicates.md`](duplicates.md)).
 
-Ne kiekvienas atvejis perskaitytas atskirai, todėl 38 yra kandidatai peržiūrai, o ne patvirtinti teisės aktų trūkumai.
+Ne kiekvienas atvejis perskaitytas atskirai, todėl 46 yra kandidatai peržiūrai, o ne patvirtinti teisės aktų trūkumai.
 
 [teisekura]: https://github.com/seimas-git/teisekura
 [commit]: https://github.com/seimas-git/teisekura/commit/83a874686fbfbe51d3d36c9021cd6264e517c35fe47a87c3e3dbfe41dc71fb26

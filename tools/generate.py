@@ -109,10 +109,10 @@ LIST = r"%s(?:(?:\s*,\s*|\s+(?:ir|ar|arba)\s+|\s*[–-]\s*)%s)*" % (NUM, NUM)
 LETTERS = r"[a-ząčęėįšųūž]\b(?:(?:\s*,\s*|\s+(?:ir|ar|arba)\s+)[a-ząčęėįšųūž]\b)*"
 SUBPT = r"(?:\s+(" + LETTERS + r")\s+papunk[tč]\w*)?"
 SUBTAIL = r"(?:\s+(" + LIST + r")\s+dal\w+(?:\s+(" + LIST + r")\s+punkt\w+" + SUBPT + r")?)?"
-INTERNAL_RE = re.compile(r"(" + MARKER + r")\s+(" + LIST + r")\s+straipsni\w*" + SUBTAIL)
-SELF_ART_RE = re.compile(r"(?<!\w)šio\s+straipsnio\s+(" + LIST + r")\s+dal\w+(?:\s+(" + LIST + r")\s+punkt\w+" + SUBPT + r")?")
+INTERNAL_RE = re.compile(r"(" + MARKER + r")\s+(" + LIST + r")\s+straipsni\w*" + SUBTAIL, re.I)
+SELF_ART_RE = re.compile(r"(?<!\w)šio\s+straipsnio\s+(" + LIST + r")\s+dal\w+(?:\s+(" + LIST + r")\s+punkt\w+" + SUBPT + r")?", re.I)
 PART_WORD_RE = re.compile(r"\bdal(?:is|ies|yje|į|yse|ių|iai)\b")
-SELF_PART_RE = re.compile(r"(?<!\w)šios\s+dalies\s+(" + LIST + r")\s+punkt\w+" + SUBPT)
+SELF_PART_RE = re.compile(r"(?<!\w)šios\s+dalies\s+(" + LIST + r")\s+punkt\w+" + SUBPT, re.I)
 BARE_RE = re.compile(r"(?<![\w.(])(" + LIST + r")\s+straipsni\w*")
 NUM_RE = re.compile(NUM)
 
@@ -123,7 +123,7 @@ SUP_MAP = str.maketrans({"¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5"
 
 HEADS = r"(įstatymo|kodekso|konstitucinio\s+įstatymo|statuto|Konstitucijos)"
 # citation of ANOTHER act by name: "<name> įstatymo [Nr. IX-751] 5 straipsnio 3 dalies 2 punktas"
-XCITE_RE = re.compile(r"(?<![\wšŠ])" + HEADS + r"\s+(?:Nr\.\s*([IVXLC]+-\d+)\s+)?(" + LIST + r")\s+straipsni\w*" + SUBTAIL)
+XCITE_RE = re.compile(r"(?<![\wšŠ])" + HEADS + r"\s+(?:Nr\.\s*([IVXLC]+-\d+)\s+)?(" + LIST + r")\s+straipsni\w*" + SUBTAIL, re.I)
 # "…įstatymo 12, 13 straipsnių pakeitimo įstatymas", "… 8(1) straipsnis (Žin., 1991, …)": names another act
 # (an amending / repealing act, or a repealed article in a list of repeals), not an article of this one
 TITLE_TAIL_RE = re.compile(r"\s*(?:\(\s*Žin\b|,?\s*(?:dalinio\s+)?(?:pakeitimo|papildymo|pripažinimo|panaikinimo)\b)", re.I)
@@ -376,7 +376,7 @@ def parse(path, kind):
                 if TITLE_TAIL_RE.match(n[r.end():r.end() + 40]):
                     continue                                   # the title of an amending act
                 arts = [canon(x) for x in NUM_RE.findall(r.group(3))]
-                words = WORD_RE.findall(pre)[-9:]
+                words = WORD_RE.findall(pre)[-14:]
                 snip = n[max(0, r.start() - 70):r.end() + 25]
                 out = []
                 if len(arts) == 1 and r.group(4):
@@ -420,13 +420,19 @@ def has_sub_sec(sec, part, point, sub=""):
                for (pl, pts) in sec["parts"])
 
 
+def fold(text):
+    """Lower case, no diacritics: `kontrolės` = `kontroles` (file names carry no diacritics)."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+
+
 def build_names(instruments):
     """Citable names -> [(instrument, ctx)].  `Lietuvos Respublikos pelno mokesčio įstatymas` is cited
     as `pelno mokesčio įstatymo`: only the head noun changes case.  A code's enacting law
     (`… kodekso patvirtinimo …`) also answers to the code's name, in the numbering of the code."""
     names = {}
     def add(key, ins, ctx):
-        key = re.sub(r"\s+", " ", key.lower()).strip()
+        key = " ".join(WORD_RE.findall(fold(key)))        # same tokens as a citation (no commas or hyphens)
         names.setdefault(key, [])
         if all(x[0] is not ins for x in names[key]):
             names[key].append((ins, ctx))
@@ -440,6 +446,12 @@ def build_names(instruments):
             head = {"ĮSTATYMAS": "įstatymo", "KODEKSAS": "kodekso", "STATUTAS": "statuto",
                     "KONSTITUCINIS ĮSTATYMAS": "konstitucinio įstatymo"}[mm.group(2)]
             add(mm.group(1) + " " + head, ins, "body")
+        # the file name keeps the name the law had when it was adopted (`aplinkos-apsaugos-valstybines-kontroles-istatymas-ix-1005`
+        # is now called `… valstybinės priežiūros …`): older laws cite it by that name
+        st = re.sub(r"-[ivxlc]+-\d+$", "", os.path.splitext(os.path.basename(ins["path"]))[0])
+        sm = re.match(r"(.+)-istatymas$", st)
+        if sm:
+            add(sm.group(1).replace("-", " ") + " įstatymo", ins, "body")
         mk = re.match(r"(.+? KODEKSO) PATVIRTINIM", base)
         if mk:
             add(mk.group(1), ins, ctxs[-1])
@@ -498,6 +510,8 @@ def main():
 
     for n, ins in enumerate(instruments, 1):
         ins["n"] = n
+        yrs = [y for y, _ in ins["front_amends"] + ins["trailer_amends"]] + [y for x in ins["sections"] for y, _ in x["amends"]]
+        ins["last_amend"] = max(yrs) if yrs else None
     names = build_names(instruments)
     by_act = {}
     for ins in instruments:
@@ -522,9 +536,9 @@ def main():
         if nr:
             c = by_act.get(nr.upper(), [])
             return ((c[0], "body"), "") if len(c) == 1 else (None, "nr")
-        low = [w.lower() for w in words]
+        low = [fold(w) for w in words]
         for k in range(len(words), 0, -1):
-            key = (" ".join(low[-k:]) + " " + head) if head != "konstitucijos" else "konstitucijos"
+            key = (" ".join(low[-k:]) + " " + fold(head)) if head != "konstitucijos" else "konstitucijos"
             if key in names:
                 c = names[key]
                 if len(c) > 1:
@@ -574,8 +588,9 @@ def main():
 
         # internal refs: (site, ctx, label, position)
         irefs = []
-        for site, site_ctx, refs in [("frontmatter", ctxs[0], ins["front_refs"])] + \
-                [("%s:%s" % (s["ctx"], s["label"]), s["ctx"], s["refs"]) for s in secs]:
+        # (the text before the first article is not checked: it holds registry notes (TAR pastaba) and headings that
+        # quote the amending act, whose "šio įstatymo N straipsnis" is not an article of this law)
+        for site, site_ctx, refs in [("%s:%s" % (s["ctx"], s["label"]), s["ctx"], s["refs"]) for s in secs]:
             for (c, t) in dedup(r for r in (resolve(site_ctx, w, l) for (w, l) in refs) if r):
                 irefs.append((site, c, t, first_pos.get((c, t), len(keys))))
         ifaults = [(s, c, t) for (s, c, t, p) in irefs if p >= len(keys)]
@@ -637,7 +652,9 @@ def main():
                         pos = live.get((tctx, art), cands[0])
                 if pos >= len(tsecs) or not has_sub_sec(tsecs[pos], pa, po, sp):
                     tdate = (tins["effective"] if tins["kind"] == "kodeksas" else None) or tins["adopted"]
-                    if tins is not ins and ins["adopted"] and tdate and ins["adopted"] < tdate:
+                    # (an old law amended after the cited act may have gained the citation later: keep those)
+                    if tins is not ins and ins["adopted"] and tdate and ins["adopted"] < tdate \
+                            and not (ins["last_amend"] and ins["last_amend"] >= tdate[0]):
                         # a law adopted before the cited act cannot cite it: it names an earlier act of that name
                         counts["cross_cites_earlier_version"] += 1
                         continue

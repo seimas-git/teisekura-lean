@@ -7,6 +7,15 @@ set_option maxHeartbeats 0
 
 namespace LtLaw
 
+theorem i337_ext : extFaults registry Gen.i337 = [] := by decide
+theorem i338_ext : extFaults registry Gen.i338 = [] := by decide
+theorem i339_ext : extFaults registry Gen.i339 = [] := by decide
+theorem i340_ext : extFaults registry Gen.i340 = [] := by decide
+theorem i341_ext : extFaults registry Gen.i341 = [] := by decide
+theorem i342_ext : extFaults registry Gen.i342 = [] := by decide
+theorem i343_ext : extFaults registry Gen.i343 = [] := by decide
+theorem i344_ext : extFaults registry Gen.i344 = [] := by decide
+theorem i347_ext : extFaults registry Gen.i347 = [] := by decide
 theorem i348_ext : extFaults registry Gen.i348 = [] := by decide
 theorem i351_ext : extFaults registry Gen.i351 = [] := by decide
 theorem i352_ext : extFaults registry Gen.i352 = [] := by decide
@@ -38,14 +47,5 @@ theorem i413_ext : extFaults registry Gen.i413 = [] := by decide
 theorem i414_ext : extFaults registry Gen.i414 = [] := by decide
 theorem i415_ext : extFaults registry Gen.i415 = [] := by decide
 theorem i422_ext : extFaults registry Gen.i422 = [] := by decide
-theorem i424_ext : extFaults registry Gen.i424 = [] := by decide
-theorem i455_ext : extFaults registry Gen.i455 = [] := by decide
-theorem i462_ext : extFaults registry Gen.i462 = [] := by decide
-theorem i464_ext : extFaults registry Gen.i464 = [] := by decide
-theorem i466_ext : extFaults registry Gen.i466 = [] := by decide
-theorem i468_ext : extFaults registry Gen.i468 = [] := by decide
-theorem i471_ext : extFaults registry Gen.i471 = [] := by decide
-theorem i472_ext : extFaults registry Gen.i472 = [] := by decide
-theorem i475_ext : extFaults registry Gen.i475 = [] := by decide
 
 end LtLaw
